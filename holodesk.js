@@ -98,7 +98,8 @@ function tickClock() {
   const p = PANELS[0];
   if (!p.body) return;
   const now = new Date();
-  const t = now.toLocaleTimeString("ko-KR", { hour12: false });
+  const pad = (n) => String(n).padStart(2, "0");
+  const t = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   const d = now.toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
   p.body.innerHTML = `<div class="big mono">${t}</div><div class="sub">${d}</div>`;
 }
