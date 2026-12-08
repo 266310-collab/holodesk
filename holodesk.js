@@ -379,7 +379,7 @@ window.addEventListener("keydown", (e) => { if (e.key === "Escape") turnOff(); }
 window.addEventListener("pagehide", stopCamera);
 
 /* ------------------------------------------------------------------ */
-/* 음성 명령: "홀로데스크 켜줘 / 꺼줘"                                   */
+/* 음성 명령: "자비스 켜줘 / 꺼줘"                                 */
 /* (브라우저의 음성 인식을 써요. 마이크 소리만 쓰고, 카메라 영상과는 무관해요) */
 /* ------------------------------------------------------------------ */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -389,7 +389,7 @@ function handleCommand(text) {
   const t = text.replace(/\s+/g, "");
   heardEl.textContent = "들은 말: " + text;
   micStatus.textContent = "들은 말: " + text;
-  if (!/홀로.?데.?스크|홀로덱/.test(t)) return;
+  if (!/자비스|쟈비스|자비쓰/.test(t)) return;
   if (/꺼|끄|닫|종료/.test(t)) turnOff();
   else if (/켜|열|시작|실행/.test(t)) turnOn();
 }
@@ -418,7 +418,7 @@ function startVoice() {
     }
   };
   try { rec.start(); } catch {}
-  micStatus.textContent = '듣는 중… "홀로데스크 켜줘"라고 말해 보세요.';
+  micStatus.textContent = '듣는 중… "자비스 켜줘"라고 말해 보세요.';
 }
 
 $("btnMic").addEventListener("click", startVoice);
