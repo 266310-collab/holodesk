@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden;
+  font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #d9fdff; }
+[hidden] { display: none !important; }
+
+/* ---------- 대기 화면 ---------- */
+#home { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px;
+  background: radial-gradient(ellipse at center, #07323d 0%, #02080c 70%); }
+.logo { font-size: 72px; letter-spacing: 18px; font-weight: 200; color: #7ffcff;
+  text-shadow: 0 0 24px rgba(0, 240, 255, .8); padding-left: 18px; }
+.logo-sub { letter-spacing: 12px; color: #4bc9d6; margin-bottom: 24px; }
+.big-btn, .small-btn { cursor: pointer; color: #bffcff; background: rgba(0, 220, 255, .10);
+  border: 1px solid rgba(120, 250, 255, .6); box-shadow: 0 0 18px rgba(0, 230, 255, .25);
+  font-family: inherit; }
+.big-btn { font-size: 22px; padding: 16px 44px; letter-spacing: 3px; }
+.small-btn { font-size: 15px; padding: 9px 22px; }
+.big-btn:hover, .small-btn:hover { background: rgba(0, 220, 255, .25); }
+.home-status { margin: 4px 0 0; color: #8fe9f2; font-size: 15px; text-align: center; max-width: 80vw; }
+.home-status.dim { color: #4f9aa3; font-size: 13px; }
+
+/* ---------- 홀로데스크 ---------- */
+#desk { position: fixed; inset: 0; background: #000; overflow: hidden; }
+#cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scaleX(-1);                       /* 거울처럼 좌우 뒤집기 */
+  filter: brightness(.55) saturate(.65) contrast(1.05); }
+#tint { position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 255, 255, .035) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, rgba(0, 210, 240, .14) 0%, rgba(0, 40, 70, .50) 100%); }
+#panels { position: absolute; inset: 0; pointer-events: none; }
+#fx { position: absolute; inset: 0; pointer-events: none; }
+
+.panel { position: absolute; width: 260px; transform-origin: center center; will-change: transform, left, top; }
+.glass { position: relative; padding: 16px 20px 18px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, .17), rgba(0, 110, 150, .10));
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(120, 250, 255, .40);
+  box-shadow: 0 0 22px rgba(0, 230, 255, .22), inset 0 0 28px rgba(0, 230, 255, .08);
+  transition: box-shadow .15s, border-color .15s; }
+.panel.hover .glass { border-color: rgba(190, 255, 255, .9); box-shadow: 0 0 34px rgba(0, 240, 255, .5), inset 0 0 34px rgba(0, 230, 255, .16); }
+.panel.held .glass { border-color: #fff; box-shadow: 0 0 46px rgba(120, 255, 255, .85), inset 0 0 40px rgba(0, 230, 255, .25); }
+.glass h3 { margin: 0 0 8px; font-size: 12px; font-weight: 400; letter-spacing: 5px; color: #6fe3ee; }
+.big { font-size: 40px; font-weight: 200; color: #eaffff; text-shadow: 0 0 14px rgba(0, 240, 255, .7); }
+.mono { font-family: Consolas, "SF Mono", Menlo, monospace; }
+.sub { color: #9ff0f7; font-size: 15px; margin-top: 2px; }
+.list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: #b9f6fa; }
+.list li { padding: 2px 0; }
+
+/* 모서리 꺾쇠 */
+.c { position: absolute; width: 14px; height: 14px; border: 0 solid #8ffcff; filter: drop-shadow(0 0 4px #00f0ff); }
+.c1 { top: -3px; left: -3px; border-top-width: 2px; border-left-width: 2px; }
+.c2 { top: -3px; right: -3px; border-top-width: 2px; border-right-width: 2px; }
+.c3 { bottom: -3px; left: -3px; border-bottom-width: 2px; border-left-width: 2px; }
+.c4 { bottom: -3px; right: -3px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* 하나씩 날아오는 연출 */
+.glass.fly { animation: fly .8s cubic-bezier(.2, .9, .25, 1) var(--d, 0s) both; }
+@keyframes fly {
+  from { opacity: 0; transform: translate(160px, -110px) scale(.55) rotate(6deg); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+#btnOff { position: absolute; top: 16px; right: 16px; cursor: pointer; z-index: 5; color: #bffcff;
+  background: rgba(0, 30, 40, .55); border: 1px solid rgba(120, 250, 255, .6); padding: 8px 16px; font-family: inherit; }
+#btnOff:hover { background: rgba(0, 220, 255, .3); }
+#status { position: absolute; left: 16px; bottom: 14px; color: #7fdde6; font-size: 13px; letter-spacing: 1px; }
+#heard { position: absolute; left: 16px; bottom: 36px; color: #4f9aa3; font-size: 12px; }
