@@ -1,6 +1,7 @@
 // 자비스 홀로데스크 — 1단계: 웹캠 거울 화면 + 손 추적 + 홀로그램 칸
 // 영상은 이 컴퓨터 안(브라우저)에서만 처리돼요. 녹화하지 않고, 밖으로 보내지 않아요.
 import { CONFIG } from "./config.js";
+import { createScanner } from "./scan.js";
 
 const MP_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
@@ -10,6 +11,7 @@ const home = $("home"), desk = $("desk"), cam = $("cam"), fx = $("fx");
 const panelsEl = $("panels"), statusEl = $("status"), heardEl = $("heard");
 const homeStatus = $("homeStatus"), micStatus = $("micStatus");
 const ctx = fx.getContext("2d");
+const scanner = createScanner({ cam, desk });   // 2단계: 스캔
 
 let landmarker = null, loadingLm = null;
 let stream = null, running = false, starting = false, rafId = 0, lastVideoTime = -1;
@@ -255,6 +257,7 @@ function drawHand(h, s) {
 /* ------------------------------------------------------------------ */
 function onResults(res) {
   const lms = res.landmarks || [];
+  scanner.onFrame(lms);
   const hd = res.handedness || res.handednesses || [];
   const hands = lms.map((l, i) => {
     const h = handInfo(l);
@@ -364,6 +367,7 @@ function turnOff() {
   running = false;
   cancelAnimationFrame(rafId);
   clearInterval(clockTimer);
+  scanner.cancel();
   stopCamera();
   releaseSlot(st.Left); releaseSlot(st.Right); two = null;
   ctx.clearRect(0, 0, W, H);
@@ -390,6 +394,12 @@ function handleCommand(text) {
   heardEl.textContent = "들은 말: " + text;
   micStatus.textContent = "들은 말: " + text;
   if (!/자비스|쟈비스|자비쓰/.test(t)) return;
+  if (/스캔|스캐너/.test(t)) {                       // "자비스 스캔해" / "자비스 스캔 그만"
+    if (!running) return;
+    if (/그만|취소|닫|꺼|끄/.test(t)) scanner.close();
+    else scanner.start();
+    return;
+  }
   if (/꺼|끄|닫|종료/.test(t)) turnOff();
   else if (/켜|열|시작|실행/.test(t)) turnOn();
 }
